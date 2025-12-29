@@ -1,0 +1,27 @@
+version: '3.8'
+services:
+  nuxt:
+    build: .
+    command: npm run dev
+    ports:
+      - '3001:3000'
+    volumes:
+      - ./:/app
+    environment:
+      - NUXT_PORT=3000
+    depends_on:
+      - db
+    restart: unless-stopped
+  db:
+    image: postgres:17
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: nuxtuser
+      POSTGRES_PASSWORD: nuxtpass
+      POSTGRES_DB: nuxtdb
+    ports:
+      - '5433:5432'
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+volumes:
+  pgdata:
